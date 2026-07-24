@@ -1,0 +1,2404 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light">
+  <title>AI学习知识汇总</title>
+  <style>
+    :root {
+      --ink: #17212b;
+      --ink-soft: #34414d;
+      --muted: #66717d;
+      --paper: #ffffff;
+      --canvas: #f2f4f6;
+      --teal: #183f3c;
+      --teal-bright: #176d68;
+      --teal-soft: #e5f0ee;
+      --red: #bd4937;
+      --red-soft: #f7e9e5;
+      --blue: #3f6078;
+      --blue-soft: #e5edf2;
+      --gold: #9b6a1a;
+      --gold-soft: #f5eedf;
+      --line: #d6dde3;
+      --line-strong: #aeb8c1;
+      --shadow: 0 10px 28px rgba(23, 33, 43, 0.08);
+      --sidebar-width: 264px;
+      --toolbar-height: 66px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 86px;
+    }
+
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: var(--canvas);
+      font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", Arial, sans-serif;
+      font-size: 15px;
+      line-height: 1.75;
+      letter-spacing: 0;
+    }
+
+    button,
+    input {
+      font: inherit;
+      letter-spacing: 0;
+    }
+
+    button {
+      color: inherit;
+    }
+
+    a {
+      color: inherit;
+    }
+
+    code,
+    pre,
+    .utility {
+      font-family: Consolas, "Courier New", monospace;
+      letter-spacing: 0;
+    }
+
+    .app-shell {
+      display: grid;
+      grid-template-columns: var(--sidebar-width) minmax(0, 1fr);
+      min-height: 100vh;
+    }
+
+    .study-nav {
+      position: fixed;
+      inset: 0 auto 0 0;
+      z-index: 30;
+      width: var(--sidebar-width);
+      padding: 26px 20px 22px;
+      overflow-y: auto;
+      color: #dce9e6;
+      background: var(--teal);
+      border-right: 1px solid #0d2e2b;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      padding: 0 6px 22px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.16);
+    }
+
+    .brand-mark {
+      display: grid;
+      place-items: center;
+      width: 38px;
+      height: 38px;
+      flex: 0 0 38px;
+      color: #ffffff;
+      background: var(--red);
+      border-radius: 5px;
+      font-family: "Arial Narrow", Arial, sans-serif;
+      font-size: 13px;
+      font-weight: 800;
+    }
+
+    .brand-copy strong {
+      display: block;
+      color: #ffffff;
+      font-size: 15px;
+      line-height: 1.25;
+    }
+
+    .brand-copy span {
+      display: block;
+      margin-top: 3px;
+      color: #9fc0bb;
+      font-size: 11px;
+    }
+
+    .nav-label {
+      margin: 24px 8px 9px;
+      color: #7faaa4;
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+    }
+
+    .nav-list {
+      display: grid;
+      gap: 3px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .nav-link {
+      display: grid;
+      grid-template-columns: 28px minmax(0, 1fr);
+      gap: 8px;
+      align-items: center;
+      min-height: 42px;
+      padding: 7px 9px;
+      color: #cde0dc;
+      text-decoration: none;
+      border-left: 3px solid transparent;
+      border-radius: 3px;
+      transition: color 160ms ease, background 160ms ease, border-color 160ms ease;
+    }
+
+    .nav-link:hover,
+    .nav-link:focus-visible {
+      color: #ffffff;
+      background: rgba(255, 255, 255, 0.08);
+      outline: none;
+    }
+
+    .nav-link.active {
+      color: #ffffff;
+      background: rgba(255, 255, 255, 0.1);
+      border-left-color: #e36a55;
+    }
+
+    .nav-index {
+      color: #78aaa3;
+      font-family: Consolas, monospace;
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    .nav-link.active .nav-index {
+      color: #ffb4a6;
+    }
+
+    .scope-note {
+      margin-top: 26px;
+      padding: 14px 13px;
+      color: #c6dad6;
+      background: rgba(5, 24, 22, 0.34);
+      border: 1px solid rgba(255, 255, 255, 0.11);
+      border-radius: 5px;
+      font-size: 12px;
+      line-height: 1.65;
+    }
+
+    .scope-note strong {
+      display: block;
+      margin-bottom: 5px;
+      color: #ffffff;
+      font-size: 12px;
+    }
+
+    .page {
+      grid-column: 2;
+      min-width: 0;
+    }
+
+    .toolbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-height: var(--toolbar-height);
+      padding: 10px max(24px, calc((100vw - var(--sidebar-width) - 1040px) / 2));
+      background: rgba(255, 255, 255, 0.96);
+      border-bottom: 1px solid var(--line);
+      box-shadow: 0 2px 12px rgba(23, 33, 43, 0.04);
+    }
+
+    .menu-button {
+      display: none;
+    }
+
+    .search-box {
+      position: relative;
+      flex: 1 1 300px;
+      min-width: 180px;
+      max-width: 430px;
+    }
+
+    .search-box .icon {
+      position: absolute;
+      top: 50%;
+      left: 13px;
+      transform: translateY(-50%);
+      color: var(--muted);
+      pointer-events: none;
+    }
+
+    .search-input {
+      width: 100%;
+      height: 42px;
+      padding: 0 40px;
+      color: var(--ink);
+      background: #f7f8f9;
+      border: 1px solid var(--line);
+      border-radius: 5px;
+      outline: none;
+    }
+
+    .search-input:focus {
+      background: #ffffff;
+      border-color: var(--teal-bright);
+      box-shadow: 0 0 0 3px rgba(23, 109, 104, 0.12);
+    }
+
+    .clear-search {
+      position: absolute;
+      top: 50%;
+      right: 6px;
+      display: none;
+      width: 30px;
+      height: 30px;
+      padding: 0;
+      transform: translateY(-50%);
+      background: transparent;
+      border: 0;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+
+    .clear-search.visible {
+      display: grid;
+      place-items: center;
+    }
+
+    .clear-search:hover,
+    .clear-search:focus-visible {
+      background: #e8ecef;
+      outline: none;
+    }
+
+    .toolbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-left: auto;
+    }
+
+    .tool-button,
+    .menu-button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      height: 40px;
+      padding: 0 12px;
+      white-space: nowrap;
+      background: #ffffff;
+      border: 1px solid var(--line);
+      border-radius: 5px;
+      cursor: pointer;
+      transition: background 150ms ease, border-color 150ms ease;
+    }
+
+    .menu-button {
+      display: none;
+    }
+
+    .tool-button:hover,
+    .tool-button:focus-visible,
+    .menu-button:hover,
+    .menu-button:focus-visible {
+      background: #f1f4f5;
+      border-color: var(--line-strong);
+      outline: none;
+    }
+
+    .tool-button.primary {
+      color: #ffffff;
+      background: var(--teal-bright);
+      border-color: var(--teal-bright);
+    }
+
+    .tool-button.primary:hover,
+    .tool-button.primary:focus-visible {
+      background: #115b57;
+      border-color: #115b57;
+    }
+
+    .icon {
+      width: 17px;
+      height: 17px;
+      flex: 0 0 17px;
+      fill: none;
+      stroke: currentColor;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      stroke-width: 2;
+    }
+
+    .content-wrap {
+      width: min(100%, 1040px);
+      margin: 0 auto;
+      padding: 48px 40px 88px;
+    }
+
+    .document-head {
+      position: relative;
+      padding: 16px 0 42px;
+      border-bottom: 4px solid var(--ink);
+    }
+
+    .document-head::after {
+      content: "";
+      position: absolute;
+      bottom: -4px;
+      left: 0;
+      width: 160px;
+      height: 4px;
+      background: var(--red);
+    }
+
+    .eyebrow {
+      margin: 0 0 10px;
+      color: var(--red);
+      font-family: "Arial Narrow", Arial, sans-serif;
+      font-size: 12px;
+      font-weight: 800;
+      text-transform: uppercase;
+    }
+
+    h1,
+    h2,
+    h3,
+    h4 {
+      margin-top: 0;
+      color: var(--ink);
+      line-height: 1.35;
+      letter-spacing: 0;
+    }
+
+    h1 {
+      max-width: 820px;
+      margin-bottom: 14px;
+      font-family: "Arial Narrow", "Microsoft YaHei", sans-serif;
+      font-size: 46px;
+      font-weight: 900;
+    }
+
+    .lead {
+      max-width: 760px;
+      margin: 0;
+      color: var(--ink-soft);
+      font-size: 17px;
+      line-height: 1.8;
+    }
+
+    .head-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 22px;
+      margin-top: 23px;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .head-meta span {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .route-overview {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1px;
+      margin-top: 28px;
+      overflow: hidden;
+      background: var(--line);
+      border: 1px solid var(--line);
+      border-radius: 6px;
+    }
+
+    .route-cell {
+      min-height: 116px;
+      padding: 17px;
+      background: var(--paper);
+    }
+
+    .route-cell strong {
+      display: block;
+      margin-bottom: 6px;
+      font-size: 14px;
+    }
+
+    .route-cell p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.65;
+    }
+
+    .route-number {
+      display: block;
+      margin-bottom: 9px;
+      color: var(--teal-bright);
+      font-family: Consolas, monospace;
+      font-size: 11px;
+      font-weight: 800;
+    }
+
+    .chapter {
+      padding-top: 62px;
+    }
+
+    .chapter[hidden] {
+      display: none !important;
+    }
+
+    .chapter-head {
+      display: grid;
+      grid-template-columns: 72px minmax(0, 1fr);
+      gap: 20px;
+      align-items: start;
+      padding-bottom: 19px;
+      border-bottom: 1px solid var(--line-strong);
+    }
+
+    .chapter-number {
+      color: var(--red);
+      font-family: "Arial Narrow", Arial, sans-serif;
+      font-size: 31px;
+      font-weight: 900;
+      line-height: 1;
+    }
+
+    .chapter h2 {
+      margin-bottom: 6px;
+      font-size: 29px;
+    }
+
+    .chapter-intro {
+      margin: 0;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .section-block {
+      padding: 28px 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .section-block:last-child {
+      border-bottom: 0;
+    }
+
+    .section-block h3 {
+      margin-bottom: 13px;
+      font-size: 20px;
+    }
+
+    .section-block h4 {
+      margin-bottom: 8px;
+      font-size: 16px;
+    }
+
+    p {
+      margin: 0 0 12px;
+    }
+
+    ul,
+    ol {
+      margin: 9px 0 15px;
+      padding-left: 23px;
+    }
+
+    li + li {
+      margin-top: 7px;
+    }
+
+    .must-know,
+    .standard-answer,
+    .pitfall,
+    .later-note {
+      position: relative;
+      margin: 18px 0;
+      padding: 17px 18px 17px 52px;
+      border-left: 4px solid;
+      border-radius: 0 5px 5px 0;
+    }
+
+    .must-know {
+      background: var(--red-soft);
+      border-left-color: var(--red);
+    }
+
+    .standard-answer {
+      background: var(--teal-soft);
+      border-left-color: var(--teal-bright);
+    }
+
+    .pitfall {
+      background: var(--gold-soft);
+      border-left-color: var(--gold);
+    }
+
+    .later-note {
+      background: var(--blue-soft);
+      border-left-color: var(--blue);
+    }
+
+    .callout-icon {
+      position: absolute;
+      top: 17px;
+      left: 17px;
+      display: grid;
+      place-items: center;
+      width: 24px;
+      height: 24px;
+      color: #ffffff;
+      border-radius: 4px;
+      font-family: Consolas, monospace;
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    .must-know .callout-icon {
+      background: var(--red);
+    }
+
+    .standard-answer .callout-icon {
+      background: var(--teal-bright);
+    }
+
+    .pitfall .callout-icon {
+      background: var(--gold);
+    }
+
+    .later-note .callout-icon {
+      background: var(--blue);
+    }
+
+    .callout-title {
+      display: block;
+      margin-bottom: 6px;
+      color: var(--ink);
+      font-size: 13px;
+      font-weight: 800;
+    }
+
+    .must-know p:last-child,
+    .standard-answer p:last-child,
+    .pitfall p:last-child,
+    .later-note p:last-child {
+      margin-bottom: 0;
+    }
+
+    .priority-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr);
+      gap: 22px;
+      margin-top: 22px;
+    }
+
+    .priority-column {
+      padding: 21px;
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-top: 4px solid var(--teal-bright);
+      border-radius: 5px;
+    }
+
+    .priority-column.secondary {
+      border-top-color: var(--blue);
+    }
+
+    .priority-column h3 {
+      margin-bottom: 12px;
+      font-size: 18px;
+    }
+
+    .priority-column ul {
+      margin-bottom: 0;
+    }
+
+    .project-card {
+      display: grid;
+      grid-template-columns: 170px minmax(0, 1fr);
+      gap: 24px;
+      margin-top: 24px;
+      padding: 23px;
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      box-shadow: var(--shadow);
+    }
+
+    .project-label {
+      padding-right: 18px;
+      border-right: 1px solid var(--line);
+    }
+
+    .project-label span {
+      display: block;
+      color: var(--red);
+      font-family: Consolas, monospace;
+      font-size: 11px;
+      font-weight: 800;
+    }
+
+    .project-label strong {
+      display: block;
+      margin-top: 7px;
+      font-size: 20px;
+      line-height: 1.4;
+    }
+
+    .project-copy p:last-child {
+      margin-bottom: 0;
+    }
+
+    .flow {
+      display: flex;
+      align-items: stretch;
+      gap: 0;
+      margin: 20px 0;
+      overflow-x: auto;
+      padding-bottom: 5px;
+    }
+
+    .flow-step {
+      position: relative;
+      min-width: 138px;
+      flex: 1 0 138px;
+      padding: 14px 28px 14px 14px;
+      background: var(--paper);
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .flow-step:first-child {
+      border-left: 1px solid var(--line);
+      border-radius: 5px 0 0 5px;
+    }
+
+    .flow-step:last-child {
+      border-right: 1px solid var(--line);
+      border-radius: 0 5px 5px 0;
+    }
+
+    .flow-step:not(:last-child)::after {
+      content: "";
+      position: absolute;
+      z-index: 2;
+      top: 50%;
+      right: 8px;
+      width: 8px;
+      height: 8px;
+      transform: translateY(-50%) rotate(45deg);
+      border-top: 2px solid var(--red);
+      border-right: 2px solid var(--red);
+    }
+
+    .flow-step strong {
+      display: block;
+      font-size: 13px;
+    }
+
+    .flow-step span {
+      display: block;
+      margin-top: 4px;
+      color: var(--muted);
+      font-size: 11px;
+      line-height: 1.5;
+    }
+
+    .qa-list {
+      display: grid;
+      gap: 14px;
+      margin-top: 20px;
+    }
+
+    .qa-item {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-left: 4px solid var(--teal-bright);
+      border-radius: 0 6px 6px 0;
+    }
+
+    .qa-title {
+      padding: 18px 19px 14px;
+    }
+
+    .qa-title h3 {
+      margin: 0 0 8px;
+      font-size: 17px;
+    }
+
+    .key-answer {
+      margin: 0;
+      color: var(--ink-soft);
+      font-weight: 700;
+    }
+
+    details.answer {
+      border-top: 1px solid var(--line);
+    }
+
+    details.answer summary {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      min-height: 45px;
+      padding: 8px 18px;
+      color: var(--teal-bright);
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+      list-style: none;
+      user-select: none;
+    }
+
+    details.answer summary::-webkit-details-marker {
+      display: none;
+    }
+
+    details.answer summary::after {
+      content: "+";
+      display: grid;
+      place-items: center;
+      width: 24px;
+      height: 24px;
+      flex: 0 0 24px;
+      color: var(--ink);
+      background: #edf2f2;
+      border-radius: 4px;
+      font-family: Consolas, monospace;
+      font-size: 17px;
+      font-weight: 500;
+    }
+
+    details.answer[open] summary::after {
+      content: "−";
+    }
+
+    .answer-panel {
+      padding: 2px 18px 18px;
+      color: var(--ink-soft);
+    }
+
+    .answer-panel p:last-child,
+    .answer-panel ul:last-child {
+      margin-bottom: 0;
+    }
+
+    .evidence-line {
+      margin-top: 12px;
+      padding: 10px 12px;
+      color: var(--muted);
+      background: #f5f7f8;
+      border-left: 3px solid var(--blue);
+      font-size: 12px;
+    }
+
+    .comparison {
+      width: 100%;
+      margin: 18px 0;
+      border-collapse: collapse;
+      background: var(--paper);
+      border: 1px solid var(--line);
+    }
+
+    .comparison th,
+    .comparison td {
+      padding: 12px 13px;
+      text-align: left;
+      vertical-align: top;
+      border: 1px solid var(--line);
+    }
+
+    .comparison th {
+      color: var(--ink);
+      background: #e9edef;
+      font-size: 13px;
+    }
+
+    .comparison td {
+      color: var(--ink-soft);
+      font-size: 13px;
+    }
+
+    .term {
+      color: var(--teal-bright);
+      font-weight: 800;
+    }
+
+    .code-block {
+      margin: 17px 0;
+      padding: 16px 18px;
+      overflow-x: auto;
+      color: #e8efee;
+      background: #1d2b32;
+      border-left: 4px solid #65aaa3;
+      border-radius: 0 5px 5px 0;
+      font-size: 13px;
+      line-height: 1.65;
+      white-space: pre;
+    }
+
+    .split-example {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+      margin: 19px 0;
+    }
+
+    .example-pane {
+      padding: 17px;
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 5px;
+    }
+
+    .example-pane h4 {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .example-badge {
+      padding: 2px 7px;
+      color: #ffffff;
+      background: var(--blue);
+      border-radius: 3px;
+      font-family: Consolas, monospace;
+      font-size: 10px;
+    }
+
+    .rag-pipeline {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 10px;
+      margin: 20px 0;
+    }
+
+    .rag-node {
+      position: relative;
+      min-height: 110px;
+      padding: 14px 12px;
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-top: 4px solid var(--teal-bright);
+      border-radius: 4px;
+    }
+
+    .rag-node:nth-child(2) {
+      border-top-color: var(--blue);
+    }
+
+    .rag-node:nth-child(3) {
+      border-top-color: var(--gold);
+    }
+
+    .rag-node:nth-child(4) {
+      border-top-color: var(--red);
+    }
+
+    .rag-node:nth-child(5) {
+      border-top-color: var(--teal);
+    }
+
+    .rag-node strong {
+      display: block;
+      margin-bottom: 5px;
+      font-size: 13px;
+    }
+
+    .rag-node span {
+      color: var(--muted);
+      font-size: 11px;
+      line-height: 1.55;
+    }
+
+    .scenario-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+      margin-top: 21px;
+    }
+
+    .scenario {
+      padding: 19px;
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-top: 5px solid var(--teal-bright);
+      border-radius: 5px;
+    }
+
+    .scenario:nth-child(2) {
+      border-top-color: var(--blue);
+    }
+
+    .scenario:nth-child(3) {
+      border-top-color: var(--red);
+    }
+
+    .scenario .utility {
+      color: var(--muted);
+      font-size: 11px;
+      font-weight: 800;
+    }
+
+    .scenario h3 {
+      margin: 7px 0 8px;
+      font-size: 18px;
+    }
+
+    .scenario p {
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .scenario strong {
+      color: var(--ink);
+    }
+
+    .glossary {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 9px 16px;
+      margin: 18px 0;
+    }
+
+    .glossary-item {
+      display: grid;
+      grid-template-columns: minmax(110px, 0.8fr) minmax(0, 1.2fr);
+      gap: 12px;
+      padding: 11px 12px;
+      background: var(--paper);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .glossary-item strong {
+      font-size: 13px;
+    }
+
+    .glossary-item span {
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .quick-list {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 20px;
+      counter-reset: quick;
+    }
+
+    .quick-item {
+      position: relative;
+      min-height: 78px;
+      padding: 15px 15px 15px 48px;
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 5px;
+      counter-increment: quick;
+    }
+
+    .quick-item::before {
+      content: counter(quick, decimal-leading-zero);
+      position: absolute;
+      top: 15px;
+      left: 14px;
+      color: var(--red);
+      font-family: Consolas, monospace;
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    .quick-item strong {
+      display: block;
+      margin-bottom: 4px;
+      font-size: 13px;
+    }
+
+    .quick-item span {
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.55;
+    }
+
+    .quiz-list {
+      display: grid;
+      gap: 12px;
+      margin-top: 20px;
+    }
+
+    .quiz-item {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 5px;
+    }
+
+    .quiz-item summary {
+      display: grid;
+      grid-template-columns: 36px minmax(0, 1fr) 24px;
+      gap: 10px;
+      align-items: center;
+      min-height: 58px;
+      padding: 10px 14px;
+      cursor: pointer;
+      list-style: none;
+    }
+
+    .quiz-item summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .quiz-index {
+      color: var(--red);
+      font-family: Consolas, monospace;
+      font-size: 11px;
+      font-weight: 800;
+    }
+
+    .quiz-item summary strong {
+      font-size: 14px;
+    }
+
+    .quiz-item summary::after {
+      content: "+";
+      color: var(--teal-bright);
+      font-family: Consolas, monospace;
+      font-size: 18px;
+    }
+
+    .quiz-item[open] summary::after {
+      content: "−";
+    }
+
+    .quiz-answer {
+      padding: 14px 18px 17px 60px;
+      color: var(--ink-soft);
+      background: #f7f9f9;
+      border-top: 1px solid var(--line);
+    }
+
+    .empty-state {
+      display: none;
+      margin: 55px 0;
+      padding: 28px;
+      text-align: center;
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 5px;
+    }
+
+    .empty-state.visible {
+      display: block;
+    }
+
+    .empty-state strong {
+      display: block;
+      margin-bottom: 6px;
+      font-size: 18px;
+    }
+
+    .empty-state p {
+      margin: 0;
+      color: var(--muted);
+    }
+
+    .document-footer {
+      margin-top: 68px;
+      padding-top: 20px;
+      color: var(--muted);
+      border-top: 3px solid var(--ink);
+      font-size: 12px;
+    }
+
+    .document-footer strong {
+      color: var(--ink);
+    }
+
+    .toast {
+      position: fixed;
+      z-index: 100;
+      right: 24px;
+      bottom: 24px;
+      max-width: 360px;
+      padding: 13px 16px;
+      color: #ffffff;
+      background: var(--teal);
+      border-left: 4px solid #63b0a8;
+      border-radius: 5px;
+      box-shadow: var(--shadow);
+      opacity: 0;
+      transform: translateY(12px);
+      pointer-events: none;
+      transition: opacity 180ms ease, transform 180ms ease;
+    }
+
+    .toast.error {
+      background: #6e2d24;
+      border-left-color: #e07865;
+    }
+
+    .toast.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .nav-scrim {
+      display: none;
+    }
+
+    @media (max-width: 1080px) {
+      .content-wrap {
+        padding-right: 28px;
+        padding-left: 28px;
+      }
+
+      .toolbar {
+        padding-right: 24px;
+        padding-left: 24px;
+      }
+
+      .tool-button .button-label.optional {
+        display: none;
+      }
+
+      .rag-pipeline {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 820px) {
+      :root {
+        --toolbar-height: auto;
+      }
+
+      .app-shell {
+        display: block;
+      }
+
+      .page {
+        grid-column: auto;
+      }
+
+      .study-nav {
+        width: min(82vw, 300px);
+        transform: translateX(-102%);
+        transition: transform 180ms ease;
+      }
+
+      body.nav-open .study-nav {
+        transform: translateX(0);
+      }
+
+      .nav-scrim {
+        position: fixed;
+        inset: 0;
+        z-index: 25;
+        background: rgba(16, 24, 31, 0.45);
+      }
+
+      body.nav-open .nav-scrim {
+        display: block;
+      }
+
+      .toolbar {
+        flex-wrap: wrap;
+        padding: 9px 14px;
+      }
+
+      .menu-button {
+        display: inline-flex;
+        width: 40px;
+        padding: 0;
+      }
+
+      .search-box {
+        order: 3;
+        flex-basis: 100%;
+        max-width: none;
+      }
+
+      .toolbar-actions {
+        gap: 6px;
+      }
+
+      .tool-button {
+        width: 40px;
+        padding: 0;
+      }
+
+      .tool-button .button-label {
+        display: none;
+      }
+
+      .content-wrap {
+        padding: 30px 16px 68px;
+      }
+
+      .document-head {
+        padding-top: 8px;
+      }
+
+      h1 {
+        font-size: 36px;
+      }
+
+      .lead {
+        font-size: 15px;
+      }
+
+      .route-overview,
+      .priority-grid,
+      .split-example,
+      .scenario-grid,
+      .glossary,
+      .quick-list {
+        grid-template-columns: 1fr;
+      }
+
+      .chapter {
+        padding-top: 48px;
+      }
+
+      .chapter-head {
+        grid-template-columns: 52px minmax(0, 1fr);
+        gap: 12px;
+      }
+
+      .chapter-number {
+        font-size: 25px;
+      }
+
+      .chapter h2 {
+        font-size: 24px;
+      }
+
+      .project-card {
+        grid-template-columns: 1fr;
+      }
+
+      .project-label {
+        padding-right: 0;
+        padding-bottom: 14px;
+        border-right: 0;
+        border-bottom: 1px solid var(--line);
+      }
+
+      .flow {
+        flex-direction: column;
+        gap: 12px;
+        overflow-x: visible;
+        padding-bottom: 0;
+      }
+
+      .flow-step,
+      .flow-step:first-child,
+      .flow-step:last-child {
+        min-width: 0;
+        flex: 1 1 auto;
+        padding: 14px;
+        border: 1px solid var(--line);
+        border-radius: 5px;
+      }
+
+      .flow-step:not(:last-child)::after {
+        content: "↓";
+        top: auto;
+        right: 50%;
+        bottom: -19px;
+        display: grid;
+        width: 24px;
+        height: 24px;
+        place-items: center;
+        color: var(--red);
+        font-weight: 800;
+        background: var(--canvas);
+        border: 0;
+        transform: translateX(50%);
+      }
+
+      .rag-pipeline {
+        grid-template-columns: 1fr;
+      }
+
+      .glossary-item {
+        grid-template-columns: 1fr;
+        gap: 2px;
+      }
+
+      .comparison {
+        display: block;
+        overflow-x: auto;
+        white-space: normal;
+      }
+
+      .quiz-answer {
+        padding-left: 18px;
+      }
+    }
+
+    @media (max-width: 420px) {
+      h1 {
+        font-size: 31px;
+      }
+
+      .chapter-head {
+        grid-template-columns: 1fr;
+      }
+
+      .chapter-number {
+        font-size: 18px;
+      }
+
+      .must-know,
+      .standard-answer,
+      .pitfall,
+      .later-note {
+        padding: 49px 15px 15px;
+      }
+
+      .callout-icon {
+        top: 14px;
+        left: 15px;
+      }
+
+      .flow-step {
+        min-width: 0;
+        flex-basis: auto;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      *,
+      *::before,
+      *::after {
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+
+    @page {
+      size: A4 portrait;
+      margin: 15mm 14mm 17mm;
+    }
+
+    @media print {
+      :root {
+        --ink: #111111;
+        --muted: #444444;
+        --canvas: #ffffff;
+      }
+
+      body {
+        color: #111111;
+        background: #ffffff;
+        font-size: 10.5pt;
+        line-height: 1.6;
+      }
+
+      .no-print,
+      .study-nav,
+      .toolbar,
+      .nav-scrim,
+      .toast {
+        display: none !important;
+      }
+
+      .app-shell,
+      .page {
+        display: block;
+      }
+
+      .content-wrap {
+        width: auto;
+        max-width: none;
+        margin: 0;
+        padding: 0;
+      }
+
+      .document-head {
+        padding-top: 0;
+      }
+
+      h1 {
+        font-size: 28pt;
+      }
+
+      .chapter {
+        padding-top: 12mm;
+      }
+
+      .chapter h2 {
+        font-size: 19pt;
+      }
+
+      .chapter-head,
+      h2,
+      h3,
+      h4,
+      summary {
+        break-after: avoid;
+      }
+
+      .keep-together,
+      .qa-item,
+      .must-know,
+      .standard-answer,
+      .pitfall,
+      .later-note,
+      .scenario,
+      .rag-node,
+      .quiz-item,
+      .comparison {
+        break-inside: avoid;
+      }
+
+      details.answer > .answer-panel,
+      .quiz-item > .quiz-answer {
+        display: block !important;
+      }
+
+      details.answer summary::after,
+      .quiz-item summary::after {
+        display: none;
+      }
+
+      .route-overview,
+      .priority-grid,
+      .scenario-grid,
+      .quick-list {
+        box-shadow: none;
+      }
+
+      .project-card,
+      .qa-item,
+      .scenario,
+      .rag-node,
+      .quick-item,
+      .quiz-item {
+        box-shadow: none;
+      }
+
+      .flow {
+        overflow: visible;
+      }
+
+      .flow-step {
+        min-width: 0;
+        flex-basis: auto;
+      }
+
+      .document-footer {
+        margin-top: 15mm;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="study-nav no-export" id="studyNav" aria-label="学习目录">
+      <div class="brand">
+        <div class="brand-mark">AI</div>
+        <div class="brand-copy">
+          <strong>学习知识汇总</strong>
+          <span>Java 后端 · 必会版</span>
+        </div>
+      </div>
+
+      <div class="nav-label">Contents</div>
+      <nav>
+        <ul class="nav-list">
+          <li><a class="nav-link active" href="#priority" data-nav="priority"><span class="nav-index">01</span><span>学习优先级</span></a></li>
+          <li><a class="nav-link" href="#project" data-nav="project"><span class="nav-index">02</span><span>灵工主项目必会</span></a></li>
+          <li><a class="nav-link" href="#ai-core" data-nav="ai-core"><span class="nav-index">03</span><span>AI 应用核心</span></a></li>
+          <li><a class="nav-link" href="#case-study" data-nav="case-study"><span class="nav-index">04</span><span>灵工智能助手</span></a></li>
+          <li><a class="nav-link" href="#review" data-nav="review"><span class="nav-index">05</span><span>面试速记与自测</span></a></li>
+        </ul>
+      </nav>
+
+      <div class="scope-note">
+        <strong>本册边界</strong>
+        只保留当前面试与项目表达必须掌握的知识。能用自己的话讲清楚即可，不要求逐字背诵。
+      </div>
+    </aside>
+
+    <div class="nav-scrim no-print no-export" id="navScrim" aria-hidden="true"></div>
+
+    <div class="page">
+      <header class="toolbar no-print no-export">
+        <button class="menu-button" id="menuButton" type="button" aria-label="打开学习目录" aria-expanded="false">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
+
+        <label class="search-box" aria-label="搜索知识点">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          <input class="search-input" id="searchInput" type="search" placeholder="搜索 RAG、幂等、Function Calling..." autocomplete="off">
+          <button class="clear-search" id="clearSearch" type="button" aria-label="清空搜索">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+          </button>
+        </label>
+
+        <div class="toolbar-actions">
+          <button class="tool-button" id="expandButton" type="button" title="展开或收起全部答案">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m7 15 5 5 5-5M7 9l5-5 5 5"/></svg>
+            <span class="button-label optional">展开全部</span>
+          </button>
+          <button class="tool-button" id="printButton" type="button" title="打印或另存为 PDF">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9V2h12v7M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><path d="M6 14h12v8H6z"/></svg>
+            <span class="button-label">导出 PDF</span>
+          </button>
+          <button class="tool-button primary" id="wordButton" type="button" title="导出 Word 兼容文档">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h8M8 9h2"/></svg>
+            <span class="button-label">导出 Word</span>
+          </button>
+        </div>
+      </header>
+
+      <main class="content-wrap" id="study-content">
+        <header class="document-head" data-search-unit>
+          <p class="eyebrow">Core Notes · 近期学习必会版</p>
+          <h1>AI学习知识汇总</h1>
+          <p class="lead">
+            以 Java 后端为底座，把灵工主项目与 AI 应用开发的核心知识整理成一条可口述、可落地、可复习的主线。
+          </p>
+          <div class="head-meta">
+            <span>更新：2026-07-24</span>
+            <span>范围：灵工项目 + AI 应用核心</span>
+            <span>标准：理解后能用自己的话回答</span>
+          </div>
+
+          <div class="route-overview keep-together">
+            <div class="route-cell">
+              <span class="route-number">01 · PROJECT</span>
+              <strong>项目讲真实</strong>
+              <p>只讲自己真正参与的灵工主项目，围绕订单、回调、幂等和补偿展开。</p>
+            </div>
+            <div class="route-cell">
+              <span class="route-number">02 · AI CORE</span>
+              <strong>概念讲因果</strong>
+              <p>不背术语堆砌，明确模型能做什么、不能做什么，以及为什么。</p>
+            </div>
+            <div class="route-cell">
+              <span class="route-number">03 · JAVA BOUNDARY</span>
+              <strong>执行交给后端</strong>
+              <p>模型负责理解与生成，Java 负责权限、真实数据、业务规则和最终执行。</p>
+            </div>
+          </div>
+        </header>
+
+        <div class="empty-state no-export" id="emptyState">
+          <strong>没有找到匹配内容</strong>
+          <p>换一个关键词，例如“RAG”“幂等”“取消任务”。</p>
+        </div>
+
+        <section id="priority" class="chapter" data-search="学习优先级 必须掌握 暂不深挖">
+          <div class="chapter-head">
+            <div class="chapter-number">01</div>
+            <div>
+              <h2>学习优先级</h2>
+              <p class="chapter-intro">先建立完整主线，再按岗位需要加深；现在不追求把 AI 工程的所有细节一次学完。</p>
+            </div>
+          </div>
+
+          <div class="priority-grid" data-search-unit>
+            <div class="priority-column">
+              <h3>当前必须掌握</h3>
+              <ul>
+                <li>灵工项目的业务背景、个人职责和六道一致性场景题。</li>
+                <li>LLM 依赖训练数据与 Context，不会自动知道数据库实时状态。</li>
+                <li>Token、上下文窗口、Temperature 和幻觉的工程影响。</li>
+                <li>结构化输出、Function Calling 的职责差异。</li>
+                <li>RAG 的文档切分、Embedding、检索、Context、生成链路。</li>
+                <li>Agent 与 Workflow 的区别，以及 Java 后端安全边界。</li>
+              </ul>
+            </div>
+            <div class="priority-column secondary">
+              <h3>当前暂不深挖</h3>
+              <ul>
+                <li>Embedding 的向量数学与索引算法。</li>
+                <li>GraphRAG、复杂多 Agent 协作。</li>
+                <li>模型网关、灰度回放、完整评测平台。</li>
+                <li>确认令牌等具体安全实现细节。</li>
+                <li>TraceId 的框架接入与跨服务传播实现。</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="must-know keep-together" data-search-unit>
+            <span class="callout-icon">!</span>
+            <span class="callout-title">必须掌握</span>
+            <p>第一遍学习的目标不是逐字背答案，而是面对问题时能先说结论，再解释原因，最后给出 Java 工程做法。</p>
+          </div>
+        </section>
+
+        <section id="project" class="chapter" data-search="灵工 主项目 主单 子单 回调 MQ 补偿 长事务">
+          <div class="chapter-head">
+            <div class="chapter-number">02</div>
+            <div>
+              <h2>灵工主项目必会</h2>
+              <p class="chapter-intro">灵工项目是主项目。项目表达以真实参与范围为准，不把另一个支付项目包装成主项目。</p>
+            </div>
+          </div>
+
+          <div class="project-card keep-together" data-search-unit>
+            <div class="project-label">
+              <span>PRIMARY PROJECT</span>
+              <strong>宁伙伴灵活用工 SaaS 平台</strong>
+            </div>
+            <div class="project-copy">
+              <p>
+                平台面向企业、代理商、服务商和自由职业者，串联任务派发、人员实名签约、众包或撮合订单、资金发放、回单、开票和税务报表等业务。
+              </p>
+              <p>
+                我的主要投入是众包和撮合订单、发放链路及第三方通道接入，同时参与 OpenAPI、结算报表和税源地通道能力建设。
+              </p>
+            </div>
+          </div>
+
+          <div class="section-block" data-search-unit>
+            <h3>45 秒项目介绍</h3>
+            <div class="standard-answer">
+              <span class="callout-icon">A</span>
+              <span class="callout-title">标准答案</span>
+              <p>
+                宁伙伴是一套面向企业、服务商和自由职业者的灵活用工 SaaS 平台，核心业务是把任务派发、人员实名签约、众包或撮合订单、资金发放、回单开票和税务报表串联起来。我作为核心后端，主要负责众包和撮合订单、发放链路以及第三方通道接入。这个链路包含主子单、同步响应、异步回调、失败退款和定时补偿，项目通过业务状态校验、本地事务、幂等控制、消息队列和补偿任务让状态最终收敛。
+              </p>
+            </div>
+          </div>
+
+          <div class="section-block" data-search-unit>
+            <h3>核心业务链路</h3>
+            <div class="flow keep-together" aria-label="灵工业务链路">
+              <div class="flow-step"><strong>任务与人员</strong><span>任务创建、实名、签约</span></div>
+              <div class="flow-step"><strong>订单创建</strong><span>主单与个人子单</span></div>
+              <div class="flow-step"><strong>审核发放</strong><span>校验状态、金额与条件</span></div>
+              <div class="flow-step"><strong>异步推进</strong><span>回调、MQ、主动查询</span></div>
+              <div class="flow-step"><strong>结果收敛</strong><span>回单、开票、报表</span></div>
+            </div>
+          </div>
+
+          <div class="section-block">
+            <h3 data-search-unit>六道项目核心题</h3>
+            <div class="qa-list">
+              <article class="qa-item keep-together" data-search-unit>
+                <div class="qa-title">
+                  <h3>1. 主单和子单如何保持状态一致？</h3>
+                  <p class="key-answer">先更新子单真实结果，再由统一聚合方法计算主单状态，并通过事务和补偿让状态最终收敛。</p>
+                </div>
+                <details class="answer">
+                  <summary>展开标准答案</summary>
+                  <div class="answer-panel">
+                    <p>
+                      子单记录每个自由职业者的实际处理结果，主单只表达整体进度。回调、MQ 或主动查询先校验当前状态，再更新对应子单；随后调用统一的 <code>updateStatus</code> 聚合全部子单：全部成功则主单成功，全部失败则失败，成功失败并存则部分完成。
+                    </p>
+                    <p>
+                      本次本地更新放在数据库事务中，长期停留在中间状态的订单由定时查询或对账补偿。更规范的实现会使用“旧状态 + 新状态”的条件更新，防止并发请求覆盖状态。
+                    </p>
+                    <div class="evidence-line">项目事实：存在 <code>updateStatus</code> 聚合方法兜底；不要虚构成已经落地了一套完整状态机框架。</div>
+                  </div>
+                </details>
+              </article>
+
+              <article class="qa-item keep-together" data-search-unit>
+                <div class="qa-title">
+                  <h3>2. 重复回调为什么不能只用分布式锁？</h3>
+                  <p class="key-answer">分布式锁只解决同一时刻的并发，幂等还要解决跨时间重试、服务重启和重复消息。</p>
+                </div>
+                <details class="answer">
+                  <summary>展开标准答案</summary>
+                  <div class="answer-panel">
+                    <p>
+                      分布式锁可以让相同交易流水在同一时刻只有一个线程处理，但锁释放后，第三方仍可能再次回调。服务重启、锁过期或消息延迟也会让重复请求绕开之前的锁。
+                    </p>
+                    <p>
+                      所以回调需要组合使用：验签、业务流水唯一键、当前状态前置校验、数据库条件更新和本地事务。锁降低并发冲突，状态与唯一约束保证最终幂等。
+                    </p>
+                  </div>
+                </details>
+              </article>
+
+              <article class="qa-item keep-together" data-search-unit>
+                <div class="qa-title">
+                  <h3>3. 第三方接口超时后怎么处理？</h3>
+                  <p class="key-answer">超时代表结果未知，不能直接当失败，更不能盲目重新发起可能产生资金副作用的操作。</p>
+                </div>
+                <details class="answer">
+                  <summary>展开标准答案</summary>
+                  <div class="answer-panel">
+                    <p>
+                      超时可能是请求未到达，也可能是第三方已经处理成功但响应丢失。系统先把本地单据标记为处理中或结果未知，然后等待异步回调；超过合理时间后使用原业务单号主动查询第三方结果，最后通过定时补偿或人工核对收敛。
+                    </p>
+                    <p>
+                      如果第三方接口支持幂等重试，必须复用同一个业务单号或幂等键；不能每次生成新单号。
+                    </p>
+                  </div>
+                </details>
+              </article>
+
+              <article class="qa-item keep-together" data-search-unit>
+                <div class="qa-title">
+                  <h3>4. MQ 重复消费怎么保证幂等？</h3>
+                  <p class="key-answer">以业务唯一键识别同一事件，消费前检查状态，更新时使用唯一约束或条件更新。</p>
+                </div>
+                <details class="answer">
+                  <summary>展开标准答案</summary>
+                  <div class="answer-panel">
+                    <p>
+                      MQ 通常只能保证至少一次投递，因此消费者必须允许重复到达。可以使用消息 ID 或业务流水号建立唯一记录，消费前查询业务是否已经达到目标状态；真正更新时使用数据库唯一约束或带旧状态条件的 SQL。
+                    </p>
+                    <p>
+                      业务更新和消费记录应放在同一个本地事务中。异常时不确认消息，让 MQ 按策略重试；达到重试上限后进入异常队列或人工处理。
+                    </p>
+                  </div>
+                </details>
+              </article>
+
+              <article class="qa-item keep-together" data-search-unit>
+                <div class="qa-title">
+                  <h3>5. 定时补偿如何避免多实例重复执行？</h3>
+                  <p class="key-answer">先保证任务只由一个实例领取，或让每条业务记录只能被一个实例原子抢占。</p>
+                </div>
+                <details class="answer">
+                  <summary>展开标准答案</summary>
+                  <div class="answer-panel">
+                    <p>
+                      如果使用 XXL-Job，可以通过调度路由让一次任务只落到一个执行器；如果多个实例都需要扫描，则使用分布式锁或数据库抢占语句，把待处理记录从“待补偿”原子更新为“处理中”。
+                    </p>
+                    <p>
+                      即使任务调度只执行一次，具体业务处理仍然要幂等，因为任务可能失败重试或人工重跑。
+                    </p>
+                  </div>
+                </details>
+              </article>
+
+              <article class="qa-item keep-together" data-search-unit>
+                <div class="qa-title">
+                  <h3>6. 为什么外部调用不适合放在长事务里？</h3>
+                  <p class="key-answer">外部调用耗时和结果不可控，会长期占用数据库连接与锁，而且本地回滚无法撤销第三方已经完成的操作。</p>
+                </div>
+                <details class="answer">
+                  <summary>展开标准答案</summary>
+                  <div class="answer-panel">
+                    <p>
+                      把网络调用放在数据库事务中，会延长事务时间，增加锁竞争、连接池占用和死锁概率。即使本地事务最终回滚，第三方操作也可能已经成功，造成“本地失败、外部成功”。
+                    </p>
+                    <p>
+                      更合理的做法是先提交本地业务单和处理中状态，再调用第三方，随后根据同步结果、回调和主动查询推进状态；失败通过补偿而不是依赖一个跨系统大事务回滚。
+                    </p>
+                  </div>
+                </details>
+              </article>
+            </div>
+          </div>
+
+          <div class="pitfall keep-together" data-search-unit>
+            <span class="callout-icon">×</span>
+            <span class="callout-title">项目表达易错点</span>
+            <p>不要说“通过分布式锁保证了所有一致性”，也不要把计划改进说成当前已经完整落地。标准回答应区分项目现状、解决的问题和可改进方向。</p>
+          </div>
+        </section>
+
+        <section id="ai-core" class="chapter" data-search="LLM Token Context Temperature 幻觉 结构化输出 Function Calling RAG Chunk Embedding Agent Workflow">
+          <div class="chapter-head">
+            <div class="chapter-number">03</div>
+            <div>
+              <h2>AI 应用核心</h2>
+              <p class="chapter-intro">模型输出具有概率性。生产系统必须用确定性的 Java 代码包住不确定的模型能力。</p>
+            </div>
+          </div>
+
+          <div class="section-block" data-search-unit>
+            <h3>3.1 LLM 与真实业务数据</h3>
+            <div class="must-know">
+              <span class="callout-icon">!</span>
+              <span class="callout-title">必须掌握</span>
+              <p>LLM 根据训练数据和当前 Context 预测下一个 Token。没有数据库数据、RAG 资料或工具查询结果，它就不知道任务 1001 的真实状态。</p>
+            </div>
+            <div class="standard-answer">
+              <span class="callout-icon">A</span>
+              <span class="callout-title">标准答案</span>
+              <p>大模型不是数据库，也不会自动读取业务系统。实时数据必须由应用通过查询工具或 RAG 提供；如果没有可信资料，模型应拒绝回答或提示补充信息，而不是猜测。</p>
+            </div>
+          </div>
+
+          <div class="section-block" data-search-unit>
+            <h3>3.2 Token、Context、Temperature 与幻觉</h3>
+            <table class="comparison keep-together">
+              <thead>
+                <tr>
+                  <th>概念</th>
+                  <th>一句话理解</th>
+                  <th>工程影响</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><span class="term">Token</span></td>
+                  <td>模型处理文本的基本单位，不完全等于一个字或一个单词。</td>
+                  <td>输入和输出 Token 影响成本、耗时和上下文容量。</td>
+                </tr>
+                <tr>
+                  <td><span class="term">Context</span></td>
+                  <td>本次调用中模型实际能看到的系统规则、历史消息、检索资料和工具结果。</td>
+                  <td>决定模型这一次回答时掌握了哪些信息。</td>
+                </tr>
+                <tr>
+                  <td><span class="term">Context Window</span></td>
+                  <td>一次请求能容纳的最大 Token 范围。</td>
+                  <td>超出后可能请求失败或被截断；上下文越长，成本和干扰也可能越大。</td>
+                </tr>
+                <tr>
+                  <td><span class="term">Temperature</span></td>
+                  <td>控制输出随机性，越低通常越稳定，越高通常越发散。</td>
+                  <td>降低 Temperature 不会增加真实数据，也不能从根本上消除幻觉。</td>
+                </tr>
+                <tr>
+                  <td><span class="term">幻觉</span></td>
+                  <td>模型生成了听起来合理、实际不真实或没有证据的内容。</td>
+                  <td>通过可信 Context、RAG、工具查询、结构化校验和拒答策略缓解。</td>
+                </tr>
+              </tbody>
+            </table>
+            <div class="pitfall">
+              <span class="callout-icon">×</span>
+              <span class="callout-title">易错点</span>
+              <p>Temperature 调低只是让错误答案可能更稳定，不会让模型突然知道数据库状态。</p>
+            </div>
+          </div>
+
+          <div class="section-block" data-search-unit>
+            <h3>3.3 结构化输出与 Function Calling</h3>
+            <div class="split-example">
+              <div class="example-pane">
+                <h4>普通结构化输出 <span class="example-badge">DATA</span></h4>
+                <pre class="code-block">{
+  "intent": "QUERY_TASK",
+  "taskNo": "1001"
+}</pre>
+                <p>模型返回一张“结果单”。Java 读取业务数据，然后通过 <code>if</code> 或 <code>switch</code> 决定下一步。</p>
+              </div>
+              <div class="example-pane">
+                <h4>Function Calling <span class="example-badge">TOOL</span></h4>
+                <pre class="code-block">{
+  "name": "queryTask",
+  "arguments": {
+    "taskNo": "1001"
+  }
+}</pre>
+                <p>模型返回一张“工具调用单”。Java 校验权限和参数后，执行已注册的 <code>queryTask</code> 工具。</p>
+              </div>
+            </div>
+            <div class="must-know">
+              <span class="callout-icon">!</span>
+              <span class="callout-title">必须掌握</span>
+              <p>两者都不会让模型自己访问数据库。普通结构化输出由 Java 决定后续流程；Function Calling 由模型选择工具名称和参数，但仍由 Java 校验并执行。</p>
+            </div>
+          </div>
+
+          <div class="section-block" data-search-unit>
+            <h3>3.4 RAG 基本链路</h3>
+            <p><span class="term">RAG</span>（Retrieval-Augmented Generation，检索增强生成）先找到可信资料，再让模型根据资料回答。</p>
+            <div class="rag-pipeline keep-together" aria-label="RAG 基本链路">
+              <div class="rag-node"><strong>1. 文档切分</strong><span>把制度文档切成可检索的 Chunk。</span></div>
+              <div class="rag-node"><strong>2. Embedding</strong><span>把 Chunk 与用户问题转成语义向量。</span></div>
+              <div class="rag-node"><strong>3. 检索</strong><span>从向量库和关键词索引召回相关 Chunk。</span></div>
+              <div class="rag-node"><strong>4. Context</strong><span>把最相关、可信的 Chunk 放入上下文。</span></div>
+              <div class="rag-node"><strong>5. 生成</strong><span>模型依据证据组织答案并给出引用。</span></div>
+            </div>
+
+            <table class="comparison keep-together">
+              <thead>
+                <tr>
+                  <th>术语</th>
+                  <th>含义</th>
+                  <th>记忆方式</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Chunk</td>
+                  <td>从原文切出来的一段真实文本。</td>
+                  <td>资料本身</td>
+                </tr>
+                <tr>
+                  <td>Embedding</td>
+                  <td>文本对应的一组数字向量，用于比较语义相似度。</td>
+                  <td>资料的坐标</td>
+                </tr>
+                <tr>
+                  <td>Vector DB</td>
+                  <td>保存并检索向量的数据库或索引。</td>
+                  <td>按语义找资料</td>
+                </tr>
+                <tr>
+                  <td>Rerank</td>
+                  <td>对第一轮召回的候选结果重新排序。</td>
+                  <td>把更相关的排前面</td>
+                </tr>
+              </tbody>
+            </table>
+
+            <div class="standard-answer">
+              <span class="callout-icon">A</span>
+              <span class="callout-title">RAG 排错顺序</span>
+              <p>正确 Chunk 没召回，查文档切分、Embedding 和检索；召回了但排名太低，查融合与 Rerank；正确资料已经放入 Context 但答案仍错，再查 Prompt 与模型生成。</p>
+            </div>
+          </div>
+
+          <div class="section-block" data-search-unit>
+            <h3>3.5 Agent 与 Workflow</h3>
+            <table class="comparison keep-together">
+              <thead>
+                <tr>
+                  <th>对比</th>
+                  <th>Workflow</th>
+                  <th>Agent</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>谁决定步骤</td>
+                  <td>Java 或流程配置提前固定</td>
+                  <td>模型根据中间结果动态决定</td>
+                </tr>
+                <tr>
+                  <td>适合场景</td>
+                  <td>取消、审批、开户等确定性业务流程</td>
+                  <td>问题分析、动态工具选择、开放式任务</td>
+                </tr>
+                <tr>
+                  <td>可控性</td>
+                  <td>高，容易测试和审计</td>
+                  <td>灵活，但必须限制工具、步数和权限</td>
+                </tr>
+              </tbody>
+            </table>
+            <div class="must-know">
+              <span class="callout-icon">!</span>
+              <span class="callout-title">必须掌握</span>
+              <p>固定场景优先用 Workflow，不要为了“智能”把确定性业务交给 Agent 自由决定。完整 Agent 是模型、Context、Tools 和执行循环组成的应用系统，模型本身不等于 Agent。</p>
+            </div>
+          </div>
+
+          <div class="section-block" data-search-unit>
+            <h3>3.6 Java 后端安全边界</h3>
+            <div class="standard-answer">
+              <span class="callout-icon">A</span>
+              <span class="callout-title">核心原则</span>
+              <p>模型负责理解用户意图、提取参数和组织语言；Java 负责用户身份、权限、真实数据、业务规则、幂等、事务、审计和最终执行。</p>
+            </div>
+            <ul>
+              <li>模型输出必须当成外部不可信输入，格式正确不代表业务正确。</li>
+              <li>用户身份必须来自登录态和安全上下文，不能相信模型生成的 <code>userId</code>。</li>
+              <li>查询工具只返回完成回答所需的最小字段，避免整表或敏感数据暴露。</li>
+              <li>写操作必须重新校验存在性、权限和当前状态，必要时要求用户明确确认。</li>
+              <li>模型超时或格式错误时停止危险操作，不根据普通文本猜测参数。</li>
+            </ul>
+          </div>
+
+          <div class="section-block" data-search-unit>
+            <h3>常用英文术语读法</h3>
+            <div class="glossary keep-together">
+              <div class="glossary-item"><strong>Temperature</strong><span>/ˈtemprətʃər/ · 温度、随机性参数</span></div>
+              <div class="glossary-item"><strong>Token</strong><span>/ˈtoʊkən/ · 模型处理文本的基本单位</span></div>
+              <div class="glossary-item"><strong>Context</strong><span>/ˈkɑːntekst/ · 上下文</span></div>
+              <div class="glossary-item"><strong>Chunk</strong><span>/tʃʌŋk/ · 文档切片</span></div>
+              <div class="glossary-item"><strong>Embedding</strong><span>/ɪmˈbedɪŋ/ · 向量表示</span></div>
+              <div class="glossary-item"><strong>Rerank</strong><span>/riːˈræŋk/ · 重新排序</span></div>
+              <div class="glossary-item"><strong>Workflow</strong><span>/ˈwɜːrkfloʊ/ · 工作流</span></div>
+              <div class="glossary-item"><strong>Agent</strong><span>/ˈeɪdʒənt/ · 智能体</span></div>
+            </div>
+          </div>
+        </section>
+
+        <section id="case-study" class="chapter" data-search="灵工智能助手 制度查询 任务查询 取消任务 RAG Tool Workflow">
+          <div class="chapter-head">
+            <div class="chapter-number">04</div>
+            <div>
+              <h2>灵工智能助手综合案例</h2>
+              <p class="chapter-intro">同一个助手中，不同业务问题应走不同的确定性分支，而不是所有事情都交给 Agent。</p>
+            </div>
+          </div>
+
+          <div class="scenario-grid" data-search-unit>
+            <article class="scenario keep-together">
+              <span class="utility">SCENE A · READ</span>
+              <h3>制度与进件资料查询</h3>
+              <p><strong>使用 RAG。</strong> 从公司制度和业务资料中检索可信 Chunk，放入 Context 后生成答案。</p>
+            </article>
+            <article class="scenario keep-together">
+              <span class="utility">SCENE B · QUERY</span>
+              <h3>任务真实状态查询</h3>
+              <p><strong>使用业务查询工具。</strong> 模型提取任务编号，Java 从登录态获取身份并按权限查库。</p>
+            </article>
+            <article class="scenario keep-together">
+              <span class="utility">SCENE C · WRITE</span>
+              <h3>取消任务</h3>
+              <p><strong>使用 Java Workflow。</strong> 模型只识别意图，Java 完成校验、确认、幂等和事务执行。</p>
+            </article>
+          </div>
+
+          <div class="section-block" data-search-unit>
+            <h3>统一入口流程</h3>
+            <div class="flow keep-together" aria-label="智能助手统一入口流程">
+              <div class="flow-step"><strong>接收请求</strong><span>Java 获取登录身份</span></div>
+              <div class="flow-step"><strong>识别意图</strong><span>模型返回结构化结果</span></div>
+              <div class="flow-step"><strong>固定路由</strong><span>RAG / Query / Workflow</span></div>
+              <div class="flow-step"><strong>后端校验</strong><span>权限、状态、参数</span></div>
+              <div class="flow-step"><strong>返回结果</strong><span>模板或模型组织语言</span></div>
+            </div>
+            <pre class="code-block">IntentType:
+  QUERY_POLICY  -> RAG
+  QUERY_TASK    -> Java query tool
+  CANCEL_TASK   -> Java Workflow
+  UNKNOWN       -> ask for clarification</pre>
+          </div>
+
+          <div class="section-block" data-search-unit>
+            <h3>取消任务的安全流程</h3>
+            <ol>
+              <li>模型只提取 <code>CANCEL_TASK</code> 和任务编号。</li>
+              <li>Java 从安全上下文获取当前用户和租户。</li>
+              <li>查询任务是否存在、是否有权限、当前状态是否允许取消。</li>
+              <li>向用户展示影响并要求明确确认。</li>
+              <li>确认后在事务中重新查询和校验，防止中间状态变化。</li>
+              <li>使用幂等键和条件更新完成取消，只记录一次业务副作用。</li>
+              <li>写入审计记录并返回最终数据库结果。</li>
+            </ol>
+            <div class="pitfall">
+              <span class="callout-icon">×</span>
+              <span class="callout-title">易错点</span>
+              <p>“格式正确的 JSON”仍然可能包含不存在的任务编号。格式校验通过后，还必须继续做业务校验。</p>
+            </div>
+          </div>
+
+          <div class="section-block" data-search-unit>
+            <h3>超时、重试与降级</h3>
+            <ul>
+              <li>LLM 超时：查询类请求可以有限重试或降级；写操作停止，不猜测用户意图。</li>
+              <li>工具超时：不能直接判定失败，因为后端可能已经执行成功。</li>
+              <li>写操作重试：接口必须幂等，并继续使用原来的幂等键。</li>
+              <li>模型不可用：原有 Java 页面和业务接口仍应正常使用。</li>
+            </ul>
+            <div class="must-know">
+              <span class="callout-icon">!</span>
+              <span class="callout-title">一句话总结</span>
+              <p>AI 是业务系统的新入口和能力增强，不应成为核心业务可用性的单点依赖。</p>
+            </div>
+          </div>
+        </section>
+
+        <section id="review" class="chapter" data-search="面试速记 自测 标准答案 复习">
+          <div class="chapter-head">
+            <div class="chapter-number">05</div>
+            <div>
+              <h2>面试速记与自测</h2>
+              <p class="chapter-intro">先看十条核心结论，再逐题口述。回答不要求完全一致，但必须包含关键因果。</p>
+            </div>
+          </div>
+
+          <div class="section-block" data-search-unit>
+            <h3>十条核心结论</h3>
+            <div class="quick-list">
+              <div class="quick-item"><strong>模型不知道实时数据</strong><span>没有 Context、RAG 或工具，就不能知道任务真实状态。</span></div>
+              <div class="quick-item"><strong>低 Temperature 不等于正确</strong><span>只降低随机性，不增加模型不知道的数据。</span></div>
+              <div class="quick-item"><strong>结构化输出给数据</strong><span>Java 读取结果并决定下一步业务流程。</span></div>
+              <div class="quick-item"><strong>Function Calling 选工具</strong><span>模型选择工具和参数，Java 校验后执行。</span></div>
+              <div class="quick-item"><strong>RAG 先检索再生成</strong><span>没有可信资料时应拒答，不生成通用猜测。</span></div>
+              <div class="quick-item"><strong>Chunk 是原文片段</strong><span>Embedding 是文本的数字向量表示。</span></div>
+              <div class="quick-item"><strong>固定流程用 Workflow</strong><span>动态开放任务才考虑 Agent 自主选择步骤。</span></div>
+              <div class="quick-item"><strong>模型输出不可信</strong><span>身份、权限、状态和规则必须由 Java 后端确认。</span></div>
+              <div class="quick-item"><strong>超时代表结果未知</strong><span>写操作不能盲目重试，重试必须复用幂等键。</span></div>
+              <div class="quick-item"><strong>锁不等于幂等</strong><span>锁解决同时并发，唯一键和状态机解决重复执行。</span></div>
+            </div>
+          </div>
+
+          <div class="section-block" data-search-unit>
+            <h3>12 道核心自测题</h3>
+            <div class="quiz-list">
+              <details class="quiz-item keep-together">
+                <summary><span class="quiz-index">01</span><strong>没有数据库或工具时，LLM 能知道任务 1001 的真实状态吗？</strong></summary>
+                <div class="quiz-answer">不能。LLM 只能根据训练数据和当前 Context 生成；没有实时数据源就无法确认真实状态，强行回答可能产生幻觉。</div>
+              </details>
+              <details class="quiz-item keep-together">
+                <summary><span class="quiz-index">02</span><strong>Temperature 调低后，模型为什么仍可能回答错误？</strong></summary>
+                <div class="quiz-answer">Temperature 只控制随机性。模型没有真实数据时，调低后也可能只是更稳定地输出错误答案。</div>
+              </details>
+              <details class="quiz-item keep-together">
+                <summary><span class="quiz-index">03</span><strong>Token 和 Context Window 分别是什么？</strong></summary>
+                <div class="quiz-answer">Token 是模型处理文本的基本单位；Context Window 是一次调用可容纳的最大 Token 范围，输入、历史、工具结果和输出共同占用。</div>
+              </details>
+              <details class="quiz-item keep-together">
+                <summary><span class="quiz-index">04</span><strong>普通结构化输出与 Function Calling 的主要区别是什么？</strong></summary>
+                <div class="quiz-answer">结构化输出返回业务数据，让 Java 决定下一步；Function Calling 返回工具名称和参数，请求 Java 校验并执行该工具。</div>
+              </details>
+              <details class="quiz-item keep-together">
+                <summary><span class="quiz-index">05</span><strong>Function Calling 返回后，是模型自己查数据库吗？</strong></summary>
+                <div class="quiz-answer">不是。模型只选择工具和参数，真正的权限校验、参数校验和数据库查询由 Java 完成。</div>
+              </details>
+              <details class="quiz-item keep-together">
+                <summary><span class="quiz-index">06</span><strong>RAG 从用户问题到答案的顺序是什么？</strong></summary>
+                <div class="quiz-answer">问题转 Embedding，检索相关 Chunk，可选 Rerank，把可信 Chunk 放入 Context，最后调用大模型组织答案。</div>
+              </details>
+              <details class="quiz-item keep-together">
+                <summary><span class="quiz-index">07</span><strong>Chunk 和 Embedding 分别是什么？</strong></summary>
+                <div class="quiz-answer">Chunk 是文档切分后的真实文本片段；Embedding 是文本的数字向量表示，用于语义检索。</div>
+              </details>
+              <details class="quiz-item keep-together">
+                <summary><span class="quiz-index">08</span><strong>取消任务为什么应该使用 Java Workflow？</strong></summary>
+                <div class="quiz-answer">取消任务步骤和规则明确且涉及写操作，需要固定经过权限、状态、确认、幂等和事务校验，不应让 Agent 自由改变步骤。</div>
+              </details>
+              <details class="quiz-item keep-together">
+                <summary><span class="quiz-index">09</span><strong>模型返回合法的取消 JSON 后，Java 还要检查什么？</strong></summary>
+                <div class="quiz-answer">检查登录身份、任务是否存在、数据权限、当前状态、是否已经取消以及是否满足取消规则。</div>
+              </details>
+              <details class="quiz-item keep-together">
+                <summary><span class="quiz-index">10</span><strong>取消接口超时后重试，为什么要使用原幂等键？</strong></summary>
+                <div class="quiz-answer">多次 HTTP 请求属于同一次业务操作。复用幂等键才能让后端识别并返回同一结果，避免重复副作用。</div>
+              </details>
+              <details class="quiz-item keep-together">
+                <summary><span class="quiz-index">11</span><strong>重复回调为什么不能只使用分布式锁？</strong></summary>
+                <div class="quiz-answer">锁只覆盖持锁期间的并发。锁释放、服务重启或延迟重试后仍可能重复处理，还需要业务唯一键、状态校验和数据库约束保证幂等。</div>
+              </details>
+              <details class="quiz-item keep-together">
+                <summary><span class="quiz-index">12</span><strong>第三方调用超时后为什么不能直接当失败？</strong></summary>
+                <div class="quiz-answer">请求可能已经成功，只是响应丢失。应记录结果未知，等待回调或按原业务单号主动查询，再通过补偿让状态收敛。</div>
+              </details>
+            </div>
+          </div>
+
+          <div class="later-note keep-together" data-search-unit>
+            <span class="callout-icon">→</span>
+            <span class="callout-title">下一阶段</span>
+            <p>AI 基础框架已经够用。下一步回到 JavaGuide 主线，按 Java 核心、MySQL、Redis 顺序学习，并继续用灵工项目场景帮助理解。</p>
+          </div>
+        </section>
+
+        <footer class="document-footer">
+          <strong>使用建议：</strong> 日常先收起答案口述，再展开核对；面试前只看“十条核心结论”和六道项目题。本页是近期必会版，不替代完整 Java 面试知识体系。
+        </footer>
+      </main>
+    </div>
+  </div>
+
+  <div class="toast no-print no-export" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (() => {
+      "use strict";
+
+      const body = document.body;
+      const searchInput = document.getElementById("searchInput");
+      const clearSearch = document.getElementById("clearSearch");
+      const emptyState = document.getElementById("emptyState");
+      const expandButton = document.getElementById("expandButton");
+      const printButton = document.getElementById("printButton");
+      const wordButton = document.getElementById("wordButton");
+      const menuButton = document.getElementById("menuButton");
+      const navScrim = document.getElementById("navScrim");
+      const toast = document.getElementById("toast");
+      const chapters = [...document.querySelectorAll(".chapter")];
+      const answerDetails = [...document.querySelectorAll("details.answer, details.quiz-item")];
+      const navLinks = [...document.querySelectorAll(".nav-link")];
+      let allExpanded = false;
+      let toastTimer;
+
+      function setNavOpen(open) {
+        body.classList.toggle("nav-open", open);
+        menuButton.setAttribute("aria-expanded", String(open));
+        menuButton.setAttribute("aria-label", open ? "关闭学习目录" : "打开学习目录");
+      }
+
+      function setAllAnswers(expanded) {
+        answerDetails.forEach((detail) => {
+          detail.open = expanded;
+        });
+        allExpanded = expanded;
+        const label = expandButton.querySelector(".button-label");
+        if (label) {
+          label.textContent = expanded ? "收起全部" : "展开全部";
+        }
+      }
+
+      function filterChapters(query) {
+        const keyword = query.trim().toLocaleLowerCase("zh-CN");
+        let visibleCount = 0;
+
+        chapters.forEach((chapter) => {
+          const matched = !keyword || chapter.textContent.toLocaleLowerCase("zh-CN").includes(keyword);
+          chapter.hidden = !matched;
+          if (matched) {
+            visibleCount += 1;
+          }
+        });
+
+        clearSearch.classList.toggle("visible", Boolean(keyword));
+        emptyState.classList.toggle("visible", Boolean(keyword) && visibleCount === 0);
+      }
+
+      function setActiveNav(id) {
+        navLinks.forEach((link) => {
+          link.classList.toggle("active", link.dataset.nav === id);
+        });
+      }
+
+      function showToast(message, kind = "success") {
+        window.clearTimeout(toastTimer);
+        toast.textContent = message;
+        toast.classList.toggle("error", kind === "error");
+        toast.classList.add("visible");
+        toastTimer = window.setTimeout(() => {
+          toast.classList.remove("visible");
+        }, 3200);
+      }
+
+      function printPdf() {
+        setAllAnswers(true);
+        showToast("已展开全部答案，请在打印窗口选择“另存为 PDF”。");
+        window.requestAnimationFrame(() => window.print());
+      }
+
+      function escapeHtml(value) {
+        return String(value)
+          .replaceAll("&", "&amp;")
+          .replaceAll("<", "&lt;")
+          .replaceAll(">", "&gt;")
+          .replaceAll('"', "&quot;")
+          .replaceAll("'", "&#039;");
+      }
+
+      function exportWord() {
+        try {
+          setAllAnswers(true);
+          const source = document.getElementById("study-content");
+          const clone = source.cloneNode(true);
+
+          clone.querySelectorAll(".no-export, script, button").forEach((node) => node.remove());
+          clone.querySelectorAll("[hidden]").forEach((node) => node.removeAttribute("hidden"));
+          clone.querySelectorAll("details").forEach((detail) => {
+            detail.setAttribute("open", "open");
+          });
+
+          const wordStyles = `
+            @page { size: A4; margin: 16mm; }
+            body { font-family: "Microsoft YaHei", Arial, sans-serif; color: #17212b; line-height: 1.65; font-size: 11pt; }
+            h1 { font-size: 27pt; border-bottom: 3px solid #17212b; padding-bottom: 12pt; }
+            h2 { margin-top: 22pt; font-size: 19pt; border-bottom: 1px solid #aeb8c1; padding-bottom: 6pt; }
+            h3 { margin-top: 16pt; font-size: 14pt; }
+            h4 { font-size: 12pt; }
+            p, li { line-height: 1.65; }
+            table { width: 100%; border-collapse: collapse; margin: 12pt 0; }
+            th, td { border: 1px solid #aeb8c1; padding: 7pt; vertical-align: top; }
+            th { background: #e9edef; }
+            pre { white-space: pre-wrap; font-family: Consolas, monospace; background: #edf1f2; border-left: 4px solid #176d68; padding: 10pt; }
+            .route-overview, .priority-grid, .project-card, .split-example, .rag-pipeline, .scenario-grid, .glossary, .quick-list { display: block; }
+            .route-cell, .priority-column, .project-card, .example-pane, .rag-node, .scenario, .glossary-item, .quick-item, .qa-item, .quiz-item { margin: 8pt 0; padding: 9pt; border: 1px solid #d6dde3; }
+            .must-know, .standard-answer, .pitfall, .later-note { margin: 10pt 0; padding: 10pt; border-left: 4px solid #176d68; background: #f2f5f5; }
+            .must-know { border-left-color: #bd4937; background: #f7e9e5; }
+            .pitfall { border-left-color: #9b6a1a; background: #f5eedf; }
+            .later-note { border-left-color: #3f6078; background: #e5edf2; }
+            .callout-icon, .chapter-number, .route-number, .quiz-index { font-weight: bold; color: #bd4937; }
+            summary { font-weight: bold; margin: 6pt 0; }
+            details > * { display: block; }
+            .answer-panel, .quiz-answer { padding: 6pt 0 8pt; }
+            .flow { display: block; }
+            .flow-step { display: inline-block; width: 17%; vertical-align: top; padding: 6pt; border: 1px solid #d6dde3; }
+            .document-footer { margin-top: 24pt; padding-top: 10pt; border-top: 2px solid #17212b; color: #66717d; }
+          `;
+
+          const wordHtml = `
+            <!DOCTYPE html>
+            <html xmlns:o="urn:schemas-microsoft-com:office:office"
+                  xmlns:w="urn:schemas-microsoft-com:office:word"
+                  xmlns="http://www.w3.org/TR/REC-html40">
+              <head>
+                <meta charset="UTF-8">
+                <title>${escapeHtml(document.title)}</title>
+                <style>${wordStyles}</style>
+              </head>
+              <body>${clone.innerHTML}</body>
+            </html>
+          `;
+
+          const blob = new Blob(["\ufeff", wordHtml], {
+            type: "application/msword;charset=utf-8"
+          });
+          const url = URL.createObjectURL(blob);
+          const link = document.createElement("a");
+          link.href = url;
+          link.download = "AI学习知识汇总.doc";
+          document.body.appendChild(link);
+          link.click();
+          link.remove();
+          window.setTimeout(() => URL.revokeObjectURL(url), 1000);
+          showToast("Word 文档已导出。部分 Word 版本可能显示格式兼容提醒。");
+        } catch (error) {
+          showToast("导出失败，请使用浏览器打印或重新打开页面。", "error");
+        }
+      }
+
+      searchInput.addEventListener("input", (event) => {
+        filterChapters(event.target.value);
+      });
+
+      clearSearch.addEventListener("click", () => {
+        searchInput.value = "";
+        filterChapters("");
+        searchInput.focus();
+      });
+
+      expandButton.addEventListener("click", () => {
+        setAllAnswers(!allExpanded);
+      });
+
+      printButton.addEventListener("click", printPdf);
+      wordButton.addEventListener("click", exportWord);
+
+      menuButton.addEventListener("click", () => {
+        setNavOpen(!body.classList.contains("nav-open"));
+      });
+
+      navScrim.addEventListener("click", () => setNavOpen(false));
+
+      navLinks.forEach((link) => {
+        link.addEventListener("click", () => {
+          setNavOpen(false);
+        });
+      });
+
+      document.addEventListener("keydown", (event) => {
+        if (event.key === "Escape") {
+          setNavOpen(false);
+        }
+      });
+
+      const observer = new IntersectionObserver((entries) => {
+        const visible = entries
+          .filter((entry) => entry.isIntersecting && !entry.target.hidden)
+          .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
+        if (visible.length > 0) {
+          setActiveNav(visible[0].target.id);
+        }
+      }, {
+        rootMargin: "-18% 0px -68% 0px",
+        threshold: [0.01, 0.2, 0.5]
+      });
+
+      chapters.forEach((chapter) => observer.observe(chapter));
+
+      window.addEventListener("beforeprint", () => setAllAnswers(true));
+    })();
+  </script>
+</body>
+</html>
